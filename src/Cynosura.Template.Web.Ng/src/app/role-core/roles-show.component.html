@@ -1,3 +1,5 @@
-﻿<div *ngFor="let role of value">
-  {{ role.displayName }}
-</div>
+﻿@for (role of value; track role) {
+  <div>
+    {{ role.displayName }}
+  </div>
+}

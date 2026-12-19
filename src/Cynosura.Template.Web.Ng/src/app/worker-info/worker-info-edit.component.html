@@ -2,32 +2,32 @@
   <h1 mat-dialog-title>
     {{ t('Worker') }} <app-worker-info-show [value]="workerInfo"></app-worker-info-show>
   </h1>
-  <mat-dialog-content *ngIf="workerInfo" class="mat-dialog-content-edit">
-
-    <form [formGroup]="workerInfoForm">
-      <mat-form-field>
-        <mat-label>{{ t('Name') }}</mat-label>
-        <app-text-edit formControlName="name" name="name" [placeholder]="t('Name')"></app-text-edit>
-        <mat-error>{{ error?.modelState?.name | modelError }}</mat-error>
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label>{{ t('Class Name') }}</mat-label>
-        <app-text-edit formControlName="className" name="className" [placeholder]="t('Class Name')"></app-text-edit>
-        <mat-error>{{ error?.modelState?.className | modelError }}</mat-error>
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label>{{ t('Retry Count') }}</mat-label>
-        <app-number-edit formControlName="retryCount" name="retryCount" [placeholder]="t('Retry Count')"></app-number-edit>
-        <mat-error>{{ error?.modelState?.retryCount | modelError }}</mat-error>
-      </mat-form-field>
-      <mat-form-field>
-        <mat-label>{{ t('Retry Interval') }}</mat-label>
-        <app-time-edit formControlName="retryInterval" name="retryInterval" [placeholder]="t('Retry Interval')"></app-time-edit>
-        <mat-error>{{ error?.modelState?.retryInterval | modelError }}</mat-error>
-      </mat-form-field>
-    </form>
-
-  </mat-dialog-content>
+  @if (workerInfo) {
+    <mat-dialog-content class="mat-dialog-content-edit">
+      <form [formGroup]="workerInfoForm">
+        <mat-form-field>
+          <mat-label>{{ t('Name') }}</mat-label>
+          <app-text-edit formControlName="name" name="name" [placeholder]="t('Name')"></app-text-edit>
+          <mat-error>{{ error?.modelState?.name | modelError }}</mat-error>
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>{{ t('Class Name') }}</mat-label>
+          <app-text-edit formControlName="className" name="className" [placeholder]="t('Class Name')"></app-text-edit>
+          <mat-error>{{ error?.modelState?.className | modelError }}</mat-error>
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>{{ t('Retry Count') }}</mat-label>
+          <app-number-edit formControlName="retryCount" name="retryCount" [placeholder]="t('Retry Count')"></app-number-edit>
+          <mat-error>{{ error?.modelState?.retryCount | modelError }}</mat-error>
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>{{ t('Retry Interval') }}</mat-label>
+          <app-time-edit formControlName="retryInterval" name="retryInterval" [placeholder]="t('Retry Interval')"></app-time-edit>
+          <mat-error>{{ error?.modelState?.retryInterval | modelError }}</mat-error>
+        </mat-form-field>
+      </form>
+    </mat-dialog-content>
+  }
   <mat-dialog-actions class="mat-dialog-actions-edit">
     <button mat-raised-button mat-dialog-close>{{ t('shared.cancel') }}</button>
     <button mat-raised-button color="primary" (click)="onSave()" cdkFocusInitial>{{ t('shared.save') }}</button>

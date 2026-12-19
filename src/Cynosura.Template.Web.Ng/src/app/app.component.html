@@ -1,37 +1,47 @@
 <div class="loading">
-  <mat-progress-bar mode="indeterminate" *ngIf="isLoading"></mat-progress-bar>
+  @if (isLoading) {
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  }
 </div>
 
 <mat-toolbar color="primary" *transloco="let t; read: 'app'">
   <mat-toolbar-row>
-    <button mat-icon-button *ngIf="isHandset.matches" (click)="sidenav.toggle()">
-      <mat-icon>menu</mat-icon>
-    </button>
+    @if (isHandset.matches) {
+      <button mat-icon-button (click)="sidenav.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+    }
     <span>Cynosura.Template</span>
     <span class="menu-spacer"></span>
-    <a mat-button *ngIf="isAuthenticated | async" [matMenuTriggerFor]="accountMenu">
-      <mat-icon matListIcon>account_circle</mat-icon>
-      &nbsp;<span *ngIf="userName | async">{{ userName | async }}</span>
-    </a>
-    <mat-menu #accountMenu="matMenu">
-      <a mat-menu-item [routerLink]="['profile']">
-        <mat-icon matListIcon>person_outline</mat-icon>
-        <span>{{ t('profile') }}</span>
-      </a>
-      <a mat-menu-item [href]="accountUrl" target="_blank">
+    @if (isAuthenticated | async) {
+      <a mat-button [matMenuTriggerFor]="accountMenu">
         <mat-icon matListIcon>account_circle</mat-icon>
-        <span>{{ t('account') }}</span>
-      </a>
-      <a mat-menu-item [routerLink]="['/authentication/logout']" [state]="{ local: true }">
-        <mat-icon matListIcon>exit_to_app</mat-icon>
-        <span>{{ t('logOut') }}</span>
-      </a>
-    </mat-menu>
-    <a mat-button [routerLink]="['/authentication/login']" *ngIf="(isAuthenticated | async) === false">
+        &nbsp;@if (userName | async) {
+        <span>{{ userName | async }}</span>
+      }
+    </a>
+  }
+  <mat-menu #accountMenu="matMenu">
+    <a mat-menu-item [routerLink]="['profile']">
+      <mat-icon matListIcon>person_outline</mat-icon>
+      <span>{{ t('profile') }}</span>
+    </a>
+    <a mat-menu-item [href]="accountUrl" target="_blank">
+      <mat-icon matListIcon>account_circle</mat-icon>
+      <span>{{ t('account') }}</span>
+    </a>
+    <a mat-menu-item [routerLink]="['/authentication/logout']" [state]="{ local: true }">
+      <mat-icon matListIcon>exit_to_app</mat-icon>
+      <span>{{ t('logOut') }}</span>
+    </a>
+  </mat-menu>
+  @if ((isAuthenticated | async) === false) {
+    <a mat-button [routerLink]="['/authentication/login']">
       <mat-icon matListIcon>account_circle</mat-icon>
       &nbsp;<span>{{ t('logIn') }}</span>
     </a>
-  </mat-toolbar-row>
+  }
+</mat-toolbar-row>
 </mat-toolbar>
 
 <mat-sidenav-container>

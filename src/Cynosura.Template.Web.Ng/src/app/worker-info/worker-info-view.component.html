@@ -1,4 +1,4 @@
-﻿﻿<mat-card appearance="outlined" class="mat-card-view" *transloco="let t">
+﻿<mat-card appearance="outlined" class="mat-card-view" *transloco="let t">
 
   <mat-card-header>
     <mat-card-title>{{ t('Worker') }} <app-worker-info-show [value]="workerInfo"></app-worker-info-show></mat-card-title>
@@ -9,35 +9,39 @@
     <button mat-raised-button type="button" (click)="onBack()">{{ t('shared.back') }}</button>
   </mat-card-actions>
 
-  <div *ngIf="workerInfo">
-    <div class="field-view">
-      <label>{{ t('Name') }}</label>
-      <div>
-        <app-text-view [value]="workerInfo.name"></app-text-view>
+  @if (workerInfo) {
+    <div>
+      <div class="field-view">
+        <label>{{ t('Name') }}</label>
+        <div>
+          <app-text-view [value]="workerInfo.name"></app-text-view>
+        </div>
+      </div>
+      <div class="field-view">
+        <label>{{ t('Class Name') }}</label>
+        <div>
+          <app-text-view [value]="workerInfo.className"></app-text-view>
+        </div>
+      </div>
+      <div class="field-view">
+        <label>{{ t('Retry Count') }}</label>
+        <div>
+          <app-number-view [value]="workerInfo.retryCount"></app-number-view>
+        </div>
+      </div>
+      <div class="field-view">
+        <label>{{ t('Retry Interval') }}</label>
+        <div>
+          <app-time-view [value]="workerInfo.retryInterval"></app-time-view>
+        </div>
       </div>
     </div>
-    <div class="field-view">
-      <label>{{ t('Class Name') }}</label>
-      <div>
-        <app-text-view [value]="workerInfo.className"></app-text-view>
-      </div>
-    </div>
-    <div class="field-view">
-      <label>{{ t('Retry Count') }}</label>
-      <div>
-        <app-number-view [value]="workerInfo.retryCount"></app-number-view>
-      </div>
-    </div>
-    <div class="field-view">
-      <label>{{ t('Retry Interval') }}</label>
-      <div>
-        <app-time-view [value]="workerInfo.retryInterval"></app-time-view>
-      </div>
-    </div>
-  </div>
+  }
 
 </mat-card>
 
-<mat-card appearance="outlined" class="mat-card-list" *ngIf="workerScheduleTaskListState">
-  <app-worker-schedule-task-list [state]="workerScheduleTaskListState"></app-worker-schedule-task-list>
-</mat-card>
+@if (workerScheduleTaskListState) {
+  <mat-card appearance="outlined" class="mat-card-list">
+    <app-worker-schedule-task-list [state]="workerScheduleTaskListState"></app-worker-schedule-task-list>
+  </mat-card>
+}

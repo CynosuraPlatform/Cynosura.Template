@@ -1,13 +1,19 @@
-﻿<mat-select *ngIf="mode === 'select'" [(ngModel)]="innerValue" [disabled]="disabled" [placeholder]="placeholder">
-  <mat-option [value]="null"></mat-option>
-  <mat-option [value]="user.id" *ngFor="let user of users">{{ user.userName }}</mat-option>
-</mat-select>
-<ng-container *ngIf="mode === 'autocomplete'">
+﻿@if (mode === 'select') {
+  <mat-select [(ngModel)]="innerValue" [disabled]="disabled" [placeholder]="placeholder">
+    <mat-option [value]="null"></mat-option>
+    @for (user of users; track user) {
+      <mat-option [value]="user.id">{{ user.userName }}</mat-option>
+    }
+  </mat-select>
+}
+@if (mode === 'autocomplete') {
   <input matInput type="text" [formControl]="autocompleteControl" [placeholder]="placeholder"
     [matAutocomplete]="auto" (blur)="onBlur()">
-  <mat-autocomplete #auto="matAutocomplete" [displayWith]="getDisplay">
-    <mat-option *ngFor="let user of autocompleteUsers | async" [value]="user">
-      {{ user.userName }}
-    </mat-option>
-  </mat-autocomplete>
-</ng-container>
+    <mat-autocomplete #auto="matAutocomplete" [displayWith]="getDisplay">
+      @for (user of autocompleteUsers | async; track user) {
+        <mat-option [value]="user">
+          {{ user.userName }}
+        </mat-option>
+      }
+    </mat-autocomplete>
+  }
