@@ -16,7 +16,7 @@
     <file
       src="content/**"
       exclude="**/node_modules/**;**/bin/**;**/obj/**;**/.vs/**;**/.vscode/**;**/ClientApp/dist/**;**/wwwroot/dist/**;content/Directory.Build.*;**/Properties/launchSettings.json"
-      target="content" />
+      target="" />
     <file src="LICENSE.md" target="" />
   </files>
 </package>

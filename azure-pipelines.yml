@@ -6,37 +6,52 @@ trigger:
 pr: none
 
 pool:
-  vmImage: 'ubuntu-22.04'
+  vmImage: 'ubuntu-latest'
 
 steps:
-
+- task: UseDotNet@2
+  inputs:
+    packageType: 'sdk'
+    version: '10.x'
 - task: PowerShell@2
   displayName: run prepare content
   inputs:
     filePath: 'template/prepare-content.ps1'
     workingDirectory: 'template/'
 
-- task: NuGetToolInstaller@1
-  inputs:
-    versionSpec:
+- bash: |
+    set -euo pipefail
+    dotnet pack template.nuspec --output "$BUILD_ARTIFACTSTAGINGDIRECTORY"
+    unzip -p "$BUILD_ARTIFACTSTAGINGDIRECTORY/*.nupkg" content/.template.config/template.json > /dev/null
+  workingDirectory: template
+  displayName: Pack and verify template
 
-- task: NuGetCommand@2
-  inputs:
-    command: 'custom'
-    arguments: 'pack template/template.nuspec -OutputDirectory $(Build.ArtifactStagingDirectory) -NoDefaultExcludes'
+- bash: |
+    set -euo pipefail
+    for name in NUGET_API_KEY GITHUB_PACKAGES_TOKEN; do
+      if [[ -z "${!name:-}" || "${!name:-}" == '$('* ]]; then
+        echo "Missing pipeline secret $name" >&2
+        exit 1
+      fi
+    done
 
-- task: NuGetCommand@2
-  displayName: nuget push
-  inputs:
-    command: 'push'
-    packagesToPush: '$(Build.ArtifactStagingDirectory)/**/*.nupkg;!$(Build.ArtifactStagingDirectory)/**/*.symbols.nupkg'
-    nuGetFeedType: 'external'
-    publishFeedCredentials: 'Nuget'
+    shopt -s globstar nullglob
+    packages=()
+    for file in "$BUILD_ARTIFACTSTAGINGDIRECTORY"/**/*.nupkg; do
+      [[ "$file" == *.symbols.nupkg ]] || packages+=("$file")
+    done
+    if (( ${#packages[@]} == 0 )); then
+      echo "No NuGet packages found" >&2
+      exit 1
+    fi
 
-- task: NuGetCommand@2
-  displayName: nuget push to github
-  inputs:
-    command: 'push'
-    packagesToPush: '$(Build.ArtifactStagingDirectory)/**/*.nupkg;!$(Build.ArtifactStagingDirectory)/**/*.symbols.nupkg'
-    nuGetFeedType: 'external'
-    publishFeedCredentials: 'Github Package Registry'
+    for package in "${packages[@]}"; do
+      dotnet nuget push "$package" --skip-duplicate \
+        --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY"
+      dotnet nuget push "$package" --skip-duplicate \
+        --source https://nuget.pkg.github.com/CynosuraPlatform/index.json --api-key "$GITHUB_PACKAGES_TOKEN"
+    done
+  displayName: Publish to NuGet.org and GitHub Packages
+  env:
+    NUGET_API_KEY: $(NUGET_API_KEY)
+    GITHUB_PACKAGES_TOKEN: $(GITHUB_PACKAGES_TOKEN)
