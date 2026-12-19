@@ -7,11 +7,12 @@ import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { Subject } from 'rxjs';
 
 @Component({
-  selector: 'app-time-edit',
-  templateUrl: './time.edit.component.html',
-  providers: [
-    { provide: MatFormFieldControl, useExisting: TimeEditComponent }
-  ]
+    selector: 'app-time-edit',
+    templateUrl: './time.edit.component.html',
+    providers: [
+        { provide: MatFormFieldControl, useExisting: TimeEditComponent }
+    ],
+    standalone: false
 })
 export class TimeEditComponent implements ControlValueAccessor, MatFormFieldControl<string>, OnDestroy, DoCheck {
 

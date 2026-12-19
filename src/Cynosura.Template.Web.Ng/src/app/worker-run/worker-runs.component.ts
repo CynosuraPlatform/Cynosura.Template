@@ -4,9 +4,10 @@ import { StoreService } from '../core/store.service';
 import { WorkerRunListState } from '../worker-run-core/worker-run.model';
 
 @Component({
-  selector: 'app-worker-runs',
-  templateUrl: './worker-runs.component.html',
-  styleUrls: ['./worker-runs.component.scss']
+    selector: 'app-worker-runs',
+    templateUrl: './worker-runs.component.html',
+    styleUrls: ['./worker-runs.component.scss'],
+    standalone: false
 })
 export class WorkerRunsComponent {
 

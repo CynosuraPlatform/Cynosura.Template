@@ -11,9 +11,10 @@ import { ConfigService } from './config/config.service';
 import { ApplicationPaths } from '../api-authorization/api-authorization.constants';
 
 @Component({
-  selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+    selector: 'app-root',
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.scss'],
+    standalone: false
 })
 export class AppComponent implements OnInit {
   title = 'app';

@@ -17,9 +17,10 @@ import { Sort } from '@angular/material/sort';
 import { OrderDirectionManager } from '../core/models/order-direction.model';
 
 @Component({
-  selector: 'app-worker-schedule-task-list',
-  templateUrl: './worker-schedule-task-list.component.html',
-  styleUrls: ['./worker-schedule-task-list.component.scss']
+    selector: 'app-worker-schedule-task-list',
+    templateUrl: './worker-schedule-task-list.component.html',
+    styleUrls: ['./worker-schedule-task-list.component.scss'],
+    standalone: false
 })
 export class WorkerScheduleTaskListComponent implements OnInit {
   content: Page<WorkerScheduleTask>;

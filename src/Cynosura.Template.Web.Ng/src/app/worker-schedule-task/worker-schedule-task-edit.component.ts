@@ -17,9 +17,10 @@ class DialogData {
 }
 
 @Component({
-  selector: 'app-worker-schedule-task-edit',
-  templateUrl: './worker-schedule-task-edit.component.html',
-  styleUrls: ['./worker-schedule-task-edit.component.scss']
+    selector: 'app-worker-schedule-task-edit',
+    templateUrl: './worker-schedule-task-edit.component.html',
+    styleUrls: ['./worker-schedule-task-edit.component.scss'],
+    standalone: false
 })
 export class WorkerScheduleTaskEditComponent implements OnInit {
   id: number;

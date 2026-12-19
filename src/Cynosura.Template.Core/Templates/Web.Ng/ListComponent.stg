@@ -23,7 +23,8 @@ import { $model.Entity.Name$EditComponent } from './$model.Entity.NameKebab$-edi
 @Component({
   selector: 'app-$model.Entity.NameKebab$-list',
   templateUrl: './$model.Entity.NameKebab$-list.component.html',
-  styleUrls: ['./$model.Entity.NameKebab$-list.component.scss']
+  styleUrls: ['./$model.Entity.NameKebab$-list.component.scss'],
+  standalone: false
 })
 export class $model.Entity.Name$ListComponent implements OnInit {
   content: Page<$model.Entity.Name$>;

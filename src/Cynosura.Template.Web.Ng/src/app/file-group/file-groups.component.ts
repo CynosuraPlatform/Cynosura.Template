@@ -4,9 +4,10 @@ import { StoreService } from '../core/store.service';
 import { FileGroupListState } from '../file-group-core/file-group.model';
 
 @Component({
-  selector: 'app-file-groups',
-  templateUrl: './file-groups.component.html',
-  styleUrls: ['./file-groups.component.scss']
+    selector: 'app-file-groups',
+    templateUrl: './file-groups.component.html',
+    styleUrls: ['./file-groups.component.scss'],
+    standalone: false
 })
 export class FileGroupsComponent {
 

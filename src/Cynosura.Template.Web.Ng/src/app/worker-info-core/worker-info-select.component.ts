@@ -10,11 +10,12 @@ import { WorkerInfo } from './worker-info.model';
 import { WorkerInfoService } from './worker-info.service';
 
 @Component({
-  selector: 'app-worker-info-select',
-  templateUrl: './worker-info-select.component.html',
-  providers: [
-    { provide: MatFormFieldControl, useExisting: WorkerInfoSelectComponent }
-  ]
+    selector: 'app-worker-info-select',
+    templateUrl: './worker-info-select.component.html',
+    providers: [
+        { provide: MatFormFieldControl, useExisting: WorkerInfoSelectComponent }
+    ],
+    standalone: false
 })
 
 export class WorkerInfoSelectComponent implements OnInit, ControlValueAccessor,

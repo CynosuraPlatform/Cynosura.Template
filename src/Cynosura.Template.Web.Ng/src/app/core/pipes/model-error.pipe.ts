@@ -1,6 +1,9 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
-@Pipe({ name: 'modelError' })
+@Pipe({
+    name: 'modelError',
+    standalone: false
+})
 export class ModelErrorPipe implements PipeTransform {
   transform(value, args: string[]): any {
     if (value && value.errors && value.errors.length > 0) {

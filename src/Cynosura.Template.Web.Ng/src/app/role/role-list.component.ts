@@ -20,9 +20,10 @@ import { RoleService } from '../role-core/role.service';
 import { RoleEditComponent } from './role-edit.component';
 
 @Component({
-  selector: 'app-role-list',
-  templateUrl: './role-list.component.html',
-  styleUrls: ['./role-list.component.scss']
+    selector: 'app-role-list',
+    templateUrl: './role-list.component.html',
+    styleUrls: ['./role-list.component.scss'],
+    standalone: false
 })
 export class RoleListComponent implements OnInit {
   content: Page<Role>;

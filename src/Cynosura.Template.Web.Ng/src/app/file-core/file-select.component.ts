@@ -12,12 +12,13 @@ import { FileGroupService } from '../file-group-core/file-group.service';
 import { FileGroup } from '../file-group-core/file-group.model';
 
 @Component({
-  selector: 'app-file-select',
-  templateUrl: './file-select.component.html',
-  styleUrls: ['./file-select.component.scss'],
-  providers: [
-    { provide: MatFormFieldControl, useExisting: FileSelectComponent }
-  ]
+    selector: 'app-file-select',
+    templateUrl: './file-select.component.html',
+    styleUrls: ['./file-select.component.scss'],
+    providers: [
+        { provide: MatFormFieldControl, useExisting: FileSelectComponent }
+    ],
+    standalone: false
 })
 
 export class FileSelectComponent implements OnInit, ControlValueAccessor,

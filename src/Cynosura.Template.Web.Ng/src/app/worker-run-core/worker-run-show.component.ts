@@ -3,8 +3,9 @@
 import { WorkerRun } from './worker-run.model';
 
 @Component({
-  selector: 'app-worker-run-show',
-  templateUrl: './worker-run-show.component.html'
+    selector: 'app-worker-run-show',
+    templateUrl: './worker-run-show.component.html',
+    standalone: false
 })
 
 export class WorkerRunShowComponent {

@@ -4,9 +4,10 @@ import { StoreService } from '../core/store.service';
 import { RoleListState } from '../role-core/role.model';
 
 @Component({
-  selector: 'app-roles',
-  templateUrl: './roles.component.html',
-  styleUrls: ['./roles.component.scss']
+    selector: 'app-roles',
+    templateUrl: './roles.component.html',
+    styleUrls: ['./roles.component.scss'],
+    standalone: false
 })
 export class RolesComponent {
 

@@ -3,8 +3,9 @@
 import { FileGroupType, FileGroupTypeDisplay } from './file-group-type.model';
 
 @Component({
-  selector: 'app-file-group-type-view',
-  templateUrl: './file-group-type-view.component.html'
+    selector: 'app-file-group-type-view',
+    templateUrl: './file-group-type-view.component.html',
+    standalone: false
 })
 
 export class FileGroupTypeViewComponent {

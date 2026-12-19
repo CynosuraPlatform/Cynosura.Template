@@ -4,15 +4,16 @@ import { Role } from './role.model';
 import { RoleService } from './role.service';
 
 @Component({
-  selector: 'app-roles-select',
-  templateUrl: './roles-select.component.html',
-  providers: [
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => RolesSelectComponent),
-      multi: true
-    }
-  ]
+    selector: 'app-roles-select',
+    templateUrl: './roles-select.component.html',
+    providers: [
+        {
+            provide: NG_VALUE_ACCESSOR,
+            useExisting: forwardRef(() => RolesSelectComponent),
+            multi: true
+        }
+    ],
+    standalone: false
 })
 export class RolesSelectComponent implements ControlValueAccessor, OnInit {
 

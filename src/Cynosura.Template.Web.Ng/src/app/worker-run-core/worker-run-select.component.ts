@@ -10,11 +10,12 @@ import { WorkerRun } from './worker-run.model';
 import { WorkerRunService } from './worker-run.service';
 
 @Component({
-  selector: 'app-worker-run-select',
-  templateUrl: './worker-run-select.component.html',
-  providers: [
-    { provide: MatFormFieldControl, useExisting: WorkerRunSelectComponent }
-  ]
+    selector: 'app-worker-run-select',
+    templateUrl: './worker-run-select.component.html',
+    providers: [
+        { provide: MatFormFieldControl, useExisting: WorkerRunSelectComponent }
+    ],
+    standalone: false
 })
 
 export class WorkerRunSelectComponent implements OnInit, ControlValueAccessor,

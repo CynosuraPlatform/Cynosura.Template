@@ -20,9 +20,10 @@ import { FileGroupService } from '../file-group-core/file-group.service';
 import { FileGroupEditComponent } from './file-group-edit.component';
 
 @Component({
-  selector: 'app-file-group-list',
-  templateUrl: './file-group-list.component.html',
-  styleUrls: ['./file-group-list.component.scss']
+    selector: 'app-file-group-list',
+    templateUrl: './file-group-list.component.html',
+    styleUrls: ['./file-group-list.component.scss'],
+    standalone: false
 })
 export class FileGroupListComponent implements OnInit {
   content: Page<FileGroup>;

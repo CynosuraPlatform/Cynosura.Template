@@ -10,11 +10,12 @@ import { User } from './user.model';
 import { UserService } from './user.service';
 
 @Component({
-  selector: 'app-user-select',
-  templateUrl: './user-select.component.html',
-  providers: [
-    { provide: MatFormFieldControl, useExisting: UserSelectComponent }
-  ]
+    selector: 'app-user-select',
+    templateUrl: './user-select.component.html',
+    providers: [
+        { provide: MatFormFieldControl, useExisting: UserSelectComponent }
+    ],
+    standalone: false
 })
 
 export class UserSelectComponent implements OnInit, ControlValueAccessor,

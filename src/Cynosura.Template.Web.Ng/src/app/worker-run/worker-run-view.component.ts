@@ -9,9 +9,10 @@ import { WorkerRunService } from '../worker-run-core/worker-run.service';
 import { WorkerRunEditComponent } from './worker-run-edit.component';
 
 @Component({
-  selector: 'app-worker-run-view',
-  templateUrl: './worker-run-view.component.html',
-  styleUrls: ['./worker-run-view.component.scss']
+    selector: 'app-worker-run-view',
+    templateUrl: './worker-run-view.component.html',
+    styleUrls: ['./worker-run-view.component.scss'],
+    standalone: false
 })
 export class WorkerRunViewComponent implements OnInit {
   id: number;

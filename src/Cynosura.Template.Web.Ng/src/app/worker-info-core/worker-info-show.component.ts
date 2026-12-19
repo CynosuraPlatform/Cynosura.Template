@@ -3,8 +3,9 @@
 import { WorkerInfo } from './worker-info.model';
 
 @Component({
-  selector: 'app-worker-info-show',
-  templateUrl: './worker-info-show.component.html'
+    selector: 'app-worker-info-show',
+    templateUrl: './worker-info-show.component.html',
+    standalone: false
 })
 
 export class WorkerInfoShowComponent {

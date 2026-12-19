@@ -16,9 +16,10 @@ class DialogData {
 }
 
 @Component({
-  selector: 'app-worker-run-edit',
-  templateUrl: './worker-run-edit.component.html',
-  styleUrls: ['./worker-run-edit.component.scss']
+    selector: 'app-worker-run-edit',
+    templateUrl: './worker-run-edit.component.html',
+    styleUrls: ['./worker-run-edit.component.scss'],
+    standalone: false
 })
 export class WorkerRunEditComponent implements OnInit {
   id: number;

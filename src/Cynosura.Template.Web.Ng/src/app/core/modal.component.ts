@@ -9,8 +9,9 @@ export interface DialogData {
 }
 
 @Component({
-  templateUrl: 'modal.component.html',
-  styleUrls: ['modal.component.scss']
+    templateUrl: 'modal.component.html',
+    styleUrls: ['modal.component.scss'],
+    standalone: false
 })
 export class ModalComponent {
   constructor(

@@ -9,9 +9,10 @@ import { RoleService } from '../role-core/role.service';
 import { RoleEditComponent } from './role-edit.component';
 
 @Component({
-  selector: 'app-role-view',
-  templateUrl: './role-view.component.html',
-  styleUrls: ['./role-view.component.scss']
+    selector: 'app-role-view',
+    templateUrl: './role-view.component.html',
+    styleUrls: ['./role-view.component.scss'],
+    standalone: false
 })
 export class RoleViewComponent implements OnInit {
   id: number;

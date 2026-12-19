@@ -20,9 +20,10 @@ import { WorkerRunService } from '../worker-run-core/worker-run.service';
 import { WorkerRunEditComponent } from './worker-run-edit.component';
 
 @Component({
-  selector: 'app-worker-run-list',
-  templateUrl: './worker-run-list.component.html',
-  styleUrls: ['./worker-run-list.component.scss']
+    selector: 'app-worker-run-list',
+    templateUrl: './worker-run-list.component.html',
+    styleUrls: ['./worker-run-list.component.scss'],
+    standalone: false
 })
 export class WorkerRunListComponent implements OnInit {
   content: Page<WorkerRun>;

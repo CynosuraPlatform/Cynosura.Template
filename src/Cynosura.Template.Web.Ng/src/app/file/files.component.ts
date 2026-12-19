@@ -4,9 +4,10 @@ import { StoreService } from '../core/store.service';
 import { FileListState } from '../file-core/file.model';
 
 @Component({
-  selector: 'app-files',
-  templateUrl: './files.component.html',
-  styleUrls: ['./files.component.scss']
+    selector: 'app-files',
+    templateUrl: './files.component.html',
+    styleUrls: ['./files.component.scss'],
+    standalone: false
 })
 export class FilesComponent {
 

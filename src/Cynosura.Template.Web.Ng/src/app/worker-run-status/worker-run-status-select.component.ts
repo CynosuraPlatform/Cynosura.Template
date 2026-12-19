@@ -9,11 +9,12 @@ import { Subject } from 'rxjs';
 import { WorkerRunStatus, WorkerRunStatusDisplay } from './worker-run-status.model';
 
 @Component({
-  selector: 'app-worker-run-status-select',
-  templateUrl: './worker-run-status-select.component.html',
-  providers: [
-    { provide: MatFormFieldControl, useExisting: WorkerRunStatusSelectComponent }
-  ]
+    selector: 'app-worker-run-status-select',
+    templateUrl: './worker-run-status-select.component.html',
+    providers: [
+        { provide: MatFormFieldControl, useExisting: WorkerRunStatusSelectComponent }
+    ],
+    standalone: false
 })
 
 export class WorkerRunStatusSelectComponent implements ControlValueAccessor,

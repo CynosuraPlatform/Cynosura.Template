@@ -3,8 +3,9 @@
 import { WorkerRunStatus, WorkerRunStatusDisplay } from './worker-run-status.model';
 
 @Component({
-  selector: 'app-worker-run-status-view',
-  templateUrl: './worker-run-status-view.component.html'
+    selector: 'app-worker-run-status-view',
+    templateUrl: './worker-run-status-view.component.html',
+    standalone: false
 })
 
 export class WorkerRunStatusViewComponent {

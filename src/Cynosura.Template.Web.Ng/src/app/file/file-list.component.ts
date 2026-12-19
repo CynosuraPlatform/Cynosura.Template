@@ -20,9 +20,10 @@ import { FileService } from '../file-core/file.service';
 import { FileEditComponent } from './file-edit.component';
 
 @Component({
-  selector: 'app-file-list',
-  templateUrl: './file-list.component.html',
-  styleUrls: ['./file-list.component.scss']
+    selector: 'app-file-list',
+    templateUrl: './file-list.component.html',
+    styleUrls: ['./file-list.component.scss'],
+    standalone: false
 })
 export class FileListComponent implements OnInit {
   content: Page<File>;

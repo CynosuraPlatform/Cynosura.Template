@@ -1,6 +1,9 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
-@Pipe({ name: 'enumkeys' })
+@Pipe({
+    name: 'enumkeys',
+    standalone: false
+})
 export class EnumKeysPipe implements PipeTransform {
   transform(value, args: string[]): any {
     const keys = [];

@@ -1,8 +1,9 @@
 import { Component, Input } from '@angular/core';
 
 @Component({
-  selector: 'app-time-view',
-  templateUrl: './time.view.component.html'
+    selector: 'app-time-view',
+    templateUrl: './time.view.component.html',
+    standalone: false
 })
 export class TimeViewComponent {
   @Input()

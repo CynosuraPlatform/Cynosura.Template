@@ -9,9 +9,10 @@ import { FileService } from '../file-core/file.service';
 import { FileEditComponent } from './file-edit.component';
 
 @Component({
-  selector: 'app-file-view',
-  templateUrl: './file-view.component.html',
-  styleUrls: ['./file-view.component.scss']
+    selector: 'app-file-view',
+    templateUrl: './file-view.component.html',
+    styleUrls: ['./file-view.component.scss'],
+    standalone: false
 })
 export class FileViewComponent implements OnInit {
   id: number;

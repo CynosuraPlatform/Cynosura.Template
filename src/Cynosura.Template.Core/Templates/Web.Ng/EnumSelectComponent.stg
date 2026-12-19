@@ -14,7 +14,8 @@ import { $model.Enum.Name$, $model.Enum.Name$Display } from './$model.Enum.NameK
   templateUrl: './$model.Enum.NameKebab$-select.component.html',
   providers: [
     { provide: MatFormFieldControl, useExisting: $model.Enum.Name$SelectComponent }
-  ]
+  ],
+  standalone: false
 })
 
 export class $model.Enum.Name$SelectComponent implements ControlValueAccessor,

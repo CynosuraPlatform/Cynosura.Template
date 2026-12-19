@@ -16,9 +16,10 @@ class DialogData {
 }
 
 @Component({
-  selector: 'app-worker-info-edit',
-  templateUrl: './worker-info-edit.component.html',
-  styleUrls: ['./worker-info-edit.component.scss']
+    selector: 'app-worker-info-edit',
+    templateUrl: './worker-info-edit.component.html',
+    styleUrls: ['./worker-info-edit.component.scss'],
+    standalone: false
 })
 export class WorkerInfoEditComponent implements OnInit {
   id: number;

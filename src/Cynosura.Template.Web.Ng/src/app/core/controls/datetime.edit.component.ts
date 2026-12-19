@@ -7,11 +7,12 @@ import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { Subject } from 'rxjs';
 
 @Component({
-  selector: 'app-datetime-edit',
-  templateUrl: './datetime.edit.component.html',
-  providers: [
-    { provide: MatFormFieldControl, useExisting: DateTimeEditComponent }
-  ]
+    selector: 'app-datetime-edit',
+    templateUrl: './datetime.edit.component.html',
+    providers: [
+        { provide: MatFormFieldControl, useExisting: DateTimeEditComponent }
+    ],
+    standalone: false
 })
 export class DateTimeEditComponent implements ControlValueAccessor, MatFormFieldControl<Date>, OnDestroy, DoCheck {
 

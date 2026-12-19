@@ -2,9 +2,10 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormControl } from '@angular/forms';
 
 @Component({
-  selector: 'app-column-settings',
-  templateUrl: 'column-settings.component.html',
-  styleUrls: ['column-settings.component.scss']
+    selector: 'app-column-settings',
+    templateUrl: 'column-settings.component.html',
+    styleUrls: ['column-settings.component.scss'],
+    standalone: false
 })
 export class ColumnSettingsComponent implements OnInit {
 

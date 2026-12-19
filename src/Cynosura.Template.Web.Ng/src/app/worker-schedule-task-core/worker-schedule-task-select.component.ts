@@ -10,11 +10,12 @@ import { WorkerScheduleTask } from './worker-schedule-task.model';
 import { WorkerScheduleTaskService } from './worker-schedule-task.service';
 
 @Component({
-  selector: 'app-worker-schedule-task-select',
-  templateUrl: './worker-schedule-task-select.component.html',
-  providers: [
-    { provide: MatFormFieldControl, useExisting: WorkerScheduleTaskSelectComponent }
-  ]
+    selector: 'app-worker-schedule-task-select',
+    templateUrl: './worker-schedule-task-select.component.html',
+    providers: [
+        { provide: MatFormFieldControl, useExisting: WorkerScheduleTaskSelectComponent }
+    ],
+    standalone: false
 })
 
 export class WorkerScheduleTaskSelectComponent implements OnInit, ControlValueAccessor,

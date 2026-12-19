@@ -7,11 +7,12 @@ import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { Subject } from 'rxjs';
 
 @Component({
-  selector: 'app-number-edit',
-  templateUrl: './number.edit.component.html',
-  providers: [
-    { provide: MatFormFieldControl, useExisting: NumberEditComponent }
-  ]
+    selector: 'app-number-edit',
+    templateUrl: './number.edit.component.html',
+    providers: [
+        { provide: MatFormFieldControl, useExisting: NumberEditComponent }
+    ],
+    standalone: false
 })
 export class NumberEditComponent implements ControlValueAccessor, MatFormFieldControl<number>, OnDestroy, DoCheck {
 

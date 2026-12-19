@@ -19,7 +19,8 @@ class DialogData {
 @Component({
   selector: 'app-$model.Entity.NameKebab$-edit',
   templateUrl: './$model.Entity.NameKebab$-edit.component.html',
-  styleUrls: ['./$model.Entity.NameKebab$-edit.component.scss']
+  styleUrls: ['./$model.Entity.NameKebab$-edit.component.scss'],
+  standalone: false
 })
 export class $model.Entity.Name$EditComponent implements OnInit {
   id: $model.Entity.IdField.JsTypeName$;

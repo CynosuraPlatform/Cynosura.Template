@@ -9,9 +9,10 @@ import { UpdateProfile } from './profile-request.model';
 import { NoticeHelper } from '../core/notice.helper';
 
 @Component({
-  selector: 'app-profile-edit',
-  templateUrl: './profile-edit.component.html',
-  styleUrls: ['./profile-edit.component.scss']
+    selector: 'app-profile-edit',
+    templateUrl: './profile-edit.component.html',
+    styleUrls: ['./profile-edit.component.scss'],
+    standalone: false
 })
 export class ProfileEditComponent implements OnInit {
   profile: Profile;

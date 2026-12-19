@@ -2,7 +2,8 @@ import { Directive, EventEmitter, HostListener, Input, OnChanges, Output, Simple
 import { MatCheckbox } from '@angular/material/checkbox';
 
 @Directive({
-  selector: '[appSelectAllItems]'
+    selector: '[appSelectAllItems]',
+    standalone: false
 })
 export class SelectAllItemsDirective implements OnChanges {
 

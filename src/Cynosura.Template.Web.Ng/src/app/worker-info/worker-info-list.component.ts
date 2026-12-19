@@ -20,9 +20,10 @@ import { WorkerInfoService } from '../worker-info-core/worker-info.service';
 import { WorkerInfoEditComponent } from './worker-info-edit.component';
 
 @Component({
-  selector: 'app-worker-info-list',
-  templateUrl: './worker-info-list.component.html',
-  styleUrls: ['./worker-info-list.component.scss']
+    selector: 'app-worker-info-list',
+    templateUrl: './worker-info-list.component.html',
+    styleUrls: ['./worker-info-list.component.scss'],
+    standalone: false
 })
 export class WorkerInfoListComponent implements OnInit {
   content: Page<WorkerInfo>;

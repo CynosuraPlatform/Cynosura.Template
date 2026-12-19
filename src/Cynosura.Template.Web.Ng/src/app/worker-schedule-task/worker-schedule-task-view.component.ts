@@ -9,9 +9,10 @@ import { WorkerScheduleTaskService } from '../worker-schedule-task-core/worker-s
 import { WorkerScheduleTaskEditComponent } from './worker-schedule-task-edit.component';
 
 @Component({
-  selector: 'app-worker-schedule-task-view',
-  templateUrl: './worker-schedule-task-view.component.html',
-  styleUrls: ['./worker-schedule-task-view.component.scss']
+    selector: 'app-worker-schedule-task-view',
+    templateUrl: './worker-schedule-task-view.component.html',
+    styleUrls: ['./worker-schedule-task-view.component.scss'],
+    standalone: false
 })
 export class WorkerScheduleTaskViewComponent implements OnInit {
   id: number;

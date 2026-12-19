@@ -9,11 +9,12 @@ import { Subject } from 'rxjs';
 import { FileGroupType, FileGroupTypeDisplay } from './file-group-type.model';
 
 @Component({
-  selector: 'app-file-group-type-select',
-  templateUrl: './file-group-type-select.component.html',
-  providers: [
-    { provide: MatFormFieldControl, useExisting: FileGroupTypeSelectComponent }
-  ]
+    selector: 'app-file-group-type-select',
+    templateUrl: './file-group-type-select.component.html',
+    providers: [
+        { provide: MatFormFieldControl, useExisting: FileGroupTypeSelectComponent }
+    ],
+    standalone: false
 })
 
 export class FileGroupTypeSelectComponent implements ControlValueAccessor,

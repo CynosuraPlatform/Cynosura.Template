@@ -10,11 +10,12 @@ import { Role } from './role.model';
 import { RoleService } from './role.service';
 
 @Component({
-  selector: 'app-role-select',
-  templateUrl: './role-select.component.html',
-  providers: [
-    { provide: MatFormFieldControl, useExisting: RoleSelectComponent }
-  ]
+    selector: 'app-role-select',
+    templateUrl: './role-select.component.html',
+    providers: [
+        { provide: MatFormFieldControl, useExisting: RoleSelectComponent }
+    ],
+    standalone: false
 })
 
 export class RoleSelectComponent implements OnInit, ControlValueAccessor,

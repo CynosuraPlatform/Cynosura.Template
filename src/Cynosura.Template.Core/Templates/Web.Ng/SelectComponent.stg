@@ -15,7 +15,8 @@ import { $model.Entity.Name$Service } from './$model.Entity.NameKebab$.service';
   templateUrl: './$model.Entity.NameKebab$-select.component.html',
   providers: [
     { provide: MatFormFieldControl, useExisting: $model.Entity.Name$SelectComponent }
-  ]
+  ],
+  standalone: false
 })
 
 export class $model.Entity.Name$SelectComponent implements OnInit, ControlValueAccessor,

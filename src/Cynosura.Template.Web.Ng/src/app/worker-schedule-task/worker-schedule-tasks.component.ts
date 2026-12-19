@@ -4,9 +4,10 @@ import { StoreService } from '../core/store.service';
 import { WorkerScheduleTaskListState } from '../worker-schedule-task-core/worker-schedule-task.model';
 
 @Component({
-  selector: 'app-worker-schedule-tasks',
-  templateUrl: './worker-schedule-tasks.component.html',
-  styleUrls: ['./worker-schedule-tasks.component.scss']
+    selector: 'app-worker-schedule-tasks',
+    templateUrl: './worker-schedule-tasks.component.html',
+    styleUrls: ['./worker-schedule-tasks.component.scss'],
+    standalone: false
 })
 export class WorkerScheduleTasksComponent {
 

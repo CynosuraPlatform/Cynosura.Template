@@ -7,12 +7,13 @@ import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { Subject } from 'rxjs';
 
 @Component({
-  selector: 'app-text-edit',
-  templateUrl: './text.edit.component.html',
-  styleUrls: ['text.edit.component.scss'],
-  providers: [
-    { provide: MatFormFieldControl, useExisting: TextEditComponent }
-  ]
+    selector: 'app-text-edit',
+    templateUrl: './text.edit.component.html',
+    styleUrls: ['text.edit.component.scss'],
+    providers: [
+        { provide: MatFormFieldControl, useExisting: TextEditComponent }
+    ],
+    standalone: false
 })
 export class TextEditComponent implements ControlValueAccessor, MatFormFieldControl<string>, OnDestroy, DoCheck {
 

@@ -16,9 +16,10 @@ class DialogData {
 }
 
 @Component({
-  selector: 'app-role-edit',
-  templateUrl: './role-edit.component.html',
-  styleUrls: ['./role-edit.component.scss']
+    selector: 'app-role-edit',
+    templateUrl: './role-edit.component.html',
+    styleUrls: ['./role-edit.component.scss'],
+    standalone: false
 })
 export class RoleEditComponent implements OnInit {
   id: number;

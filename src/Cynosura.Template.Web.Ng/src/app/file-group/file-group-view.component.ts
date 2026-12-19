@@ -9,9 +9,10 @@ import { FileGroupService } from '../file-group-core/file-group.service';
 import { FileGroupEditComponent } from './file-group-edit.component';
 
 @Component({
-  selector: 'app-file-group-view',
-  templateUrl: './file-group-view.component.html',
-  styleUrls: ['./file-group-view.component.scss']
+    selector: 'app-file-group-view',
+    templateUrl: './file-group-view.component.html',
+    styleUrls: ['./file-group-view.component.scss'],
+    standalone: false
 })
 export class FileGroupViewComponent implements OnInit {
   id: number;

@@ -16,9 +16,10 @@ class DialogData {
 }
 
 @Component({
-  selector: 'app-file-group-edit',
-  templateUrl: './file-group-edit.component.html',
-  styleUrls: ['./file-group-edit.component.scss']
+    selector: 'app-file-group-edit',
+    templateUrl: './file-group-edit.component.html',
+    styleUrls: ['./file-group-edit.component.scss'],
+    standalone: false
 })
 export class FileGroupEditComponent implements OnInit {
   id: number;

@@ -4,9 +4,10 @@ import { StoreService } from '../core/store.service';
 import { WorkerInfoListState } from '../worker-info-core/worker-info.model';
 
 @Component({
-  selector: 'app-worker-infos',
-  templateUrl: './worker-infos.component.html',
-  styleUrls: ['./worker-infos.component.scss']
+    selector: 'app-worker-infos',
+    templateUrl: './worker-infos.component.html',
+    styleUrls: ['./worker-infos.component.scss'],
+    standalone: false
 })
 export class WorkerInfosComponent {
 

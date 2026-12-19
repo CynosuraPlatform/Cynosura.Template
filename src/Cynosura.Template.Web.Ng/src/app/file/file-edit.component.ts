@@ -18,9 +18,10 @@ class DialogData {
 }
 
 @Component({
-  selector: 'app-file-edit',
-  templateUrl: './file-edit.component.html',
-  styleUrls: ['./file-edit.component.scss']
+    selector: 'app-file-edit',
+    templateUrl: './file-edit.component.html',
+    styleUrls: ['./file-edit.component.scss'],
+    standalone: false
 })
 export class FileEditComponent implements OnInit {
   id: number;

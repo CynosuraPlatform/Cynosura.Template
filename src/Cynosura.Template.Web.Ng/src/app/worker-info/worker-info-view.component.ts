@@ -11,9 +11,10 @@ import { WorkerScheduleTaskListState } from '../worker-schedule-task-core/worker
 import { WorkerScheduleTaskFilter } from '../worker-schedule-task-core/worker-schedule-task-filter.model';
 
 @Component({
-  selector: 'app-worker-info-view',
-  templateUrl: './worker-info-view.component.html',
-  styleUrls: ['./worker-info-view.component.scss']
+    selector: 'app-worker-info-view',
+    templateUrl: './worker-info-view.component.html',
+    styleUrls: ['./worker-info-view.component.scss'],
+    standalone: false
 })
 export class WorkerInfoViewComponent implements OnInit {
   id: number;

@@ -1,3 +1,5 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, inject } from '@angular/core/testing';
 
 import { AuthorizeGuard } from './authorize.guard';
@@ -5,7 +7,7 @@ import { AuthorizeGuard } from './authorize.guard';
 describe('AuthorizeGuard', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [AuthorizeGuard]
+      providers: [provideHttpClient(), provideHttpClientTesting(), AuthorizeGuard]
     });
   });
 
