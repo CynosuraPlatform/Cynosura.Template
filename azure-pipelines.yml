@@ -21,8 +21,10 @@ steps:
 
 - bash: |
     set -euo pipefail
-    dotnet pack template.nuspec --output "$BUILD_ARTIFACTSTAGINGDIRECTORY"
-    unzip -p "$BUILD_ARTIFACTSTAGINGDIRECTORY/*.nupkg" content/.template.config/template.json > /dev/null
+    dotnet pack pack.csproj --output "$BUILD_ARTIFACTSTAGINGDIRECTORY"
+    for file in content/.template.config/template.json content/.gitignore content/.dockerignore; do
+      unzip -p "$BUILD_ARTIFACTSTAGINGDIRECTORY/*.nupkg" "$file" > /dev/null
+    done
   workingDirectory: template
   displayName: Pack and verify template
 
