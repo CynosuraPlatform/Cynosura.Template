@@ -36,6 +36,7 @@ import { ClickOutsideDirective } from './directives/click-outside.directive';
 import { NoticeHelper } from './notice.helper';
 import { SortActivePipe } from './pipes/sort-active.pipe';
 import { SortDirectionPipe } from './pipes/sort-direction.pipe';
+import { RowLinkDirective } from './directives/row-link.directive';
 import { SelectItemDirective } from './directives/select-item.directive';
 import { SelectAllItemsDirective } from './directives/select-all-items.directive';
 import { ColumnSettingsComponent } from './column-settings.component';
@@ -59,6 +60,7 @@ export const MY_MOMENT_FORMATS = {
     SortActivePipe,
     SortDirectionPipe,
     ClickOutsideDirective,
+    RowLinkDirective,
     SelectItemDirective,
     SelectAllItemsDirective,
     ModalComponent,
@@ -114,6 +116,7 @@ export const MY_MOMENT_FORMATS = {
     SortActivePipe,
     SortDirectionPipe,
     ClickOutsideDirective,
+    RowLinkDirective,
     SelectItemDirective,
     SelectAllItemsDirective,
     TextEditComponent,

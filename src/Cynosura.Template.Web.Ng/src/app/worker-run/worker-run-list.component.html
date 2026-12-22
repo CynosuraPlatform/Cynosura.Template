@@ -109,7 +109,7 @@
             </td>
           </ng-container>
           <tr mat-header-row *matHeaderRowDef="columns.value"></tr>
-          <tr mat-row *matRowDef="let item; columns: columns.value;" [routerLink]="[baseRoute, item.id]"></tr>
+          <tr mat-row *matRowDef="let item; columns: columns.value;" [appRowLink]="[baseRoute, item.id]"></tr>
         </table>
       }
 
