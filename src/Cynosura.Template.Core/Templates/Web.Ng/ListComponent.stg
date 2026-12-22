@@ -36,6 +36,7 @@ export class $model.Entity.Name$ListComponent implements OnInit {
   ];
   columnDescriptions: ColumnDescription[] = [
     { name: 'select', isSystem: true },
+    $model.Entity.AllSystemFields:fieldDescription(); separator="\r\n"$
     $model.Entity.AllFields:fieldDescription(); separator="\r\n"$
     { name: 'action', isSystem: true },
   ];

@@ -25,6 +25,8 @@ namespace Cynosura.Template.Core.Requests.WorkerScheduleTasks
         public async Task<WorkerScheduleTaskModel?> Handle(GetWorkerScheduleTask request, CancellationToken cancellationToken)
         {
             var workerScheduleTask = await _workerScheduleTaskRepository.GetEntities()
+                .Include(e => e.CreationUser)
+                .Include(e => e.ModificationUser)
                 .Include(e => e.WorkerInfo)
                 .Where(e => e.Id == request.Id)
                 .FirstOrDefaultAsync(cancellationToken);

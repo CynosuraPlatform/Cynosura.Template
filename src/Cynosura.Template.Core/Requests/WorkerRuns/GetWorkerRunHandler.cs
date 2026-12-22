@@ -25,6 +25,8 @@ namespace Cynosura.Template.Core.Requests.WorkerRuns
         public async Task<WorkerRunModel?> Handle(GetWorkerRun request, CancellationToken cancellationToken)
         {
             var workerRun = await _workerRunRepository.GetEntities()
+                .Include(e => e.CreationUser)
+                .Include(e => e.ModificationUser)
                 .Include(e => e.WorkerInfo)
                 .Where(e => e.Id == request.Id)
                 .FirstOrDefaultAsync(cancellationToken);

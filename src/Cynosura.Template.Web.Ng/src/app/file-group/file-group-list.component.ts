@@ -38,6 +38,11 @@ export class FileGroupListComponent implements OnInit {
   ];
   columnDescriptions: ColumnDescription[] = [
     { name: 'select', isSystem: true },
+    { name: 'id', displayName: this.translocoService.translate('Id') },
+    { name: 'creationDate', displayName: this.translocoService.translate('Creation Date') },
+    { name: 'modificationDate', displayName: this.translocoService.translate('Modification Date') },
+    { name: 'creationUser', displayName: this.translocoService.translate('Creation User') },
+    { name: 'modificationUser', displayName: this.translocoService.translate('Modification User') },
     { name: 'name', displayName: this.translocoService.translate('Name') },
     { name: 'type', displayName: this.translocoService.translate('Type') },
     { name: 'location', displayName: this.translocoService.translate('Location') },

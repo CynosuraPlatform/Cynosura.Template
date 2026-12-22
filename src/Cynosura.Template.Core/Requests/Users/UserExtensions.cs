@@ -12,6 +12,14 @@ namespace Cynosura.Template.Core.Requests.Users
         {
             switch (propertyName)
             {                
+                case "CreationDate":
+                    return direction == OrderDirection.Descending
+                        ? queryable.OrderByDescending(e => e.CreationDate)
+                        : queryable.OrderBy(e => e.CreationDate);
+                case "ModificationDate":
+                    return direction == OrderDirection.Descending
+                        ? queryable.OrderByDescending(e => e.ModificationDate)
+                        : queryable.OrderBy(e => e.ModificationDate);
                 case "UserName":
                     return direction == OrderDirection.Descending
                         ? queryable.OrderByDescending(e => e.UserName)

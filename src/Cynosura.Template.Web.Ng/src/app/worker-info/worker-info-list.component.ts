@@ -36,6 +36,11 @@ export class WorkerInfoListComponent implements OnInit {
   ];
   columnDescriptions: ColumnDescription[] = [
     { name: 'select', isSystem: true },
+    { name: 'id', displayName: this.translocoService.translate('Id') },
+    { name: 'creationDate', displayName: this.translocoService.translate('Creation Date') },
+    { name: 'modificationDate', displayName: this.translocoService.translate('Modification Date') },
+    { name: 'creationUser', displayName: this.translocoService.translate('Creation User') },
+    { name: 'modificationUser', displayName: this.translocoService.translate('Modification User') },
     { name: 'name', displayName: this.translocoService.translate('Name') },
     { name: 'className', displayName: this.translocoService.translate('Class Name') },
     { name: 'retryCount', displayName: this.translocoService.translate('Retry Count') },

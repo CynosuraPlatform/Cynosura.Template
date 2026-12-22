@@ -25,7 +25,9 @@ namespace Cynosura.Template.Core.Requests.WorkerInfos
 
         public async Task<PageModel<WorkerInfoModel>> Handle(GetWorkerInfos request, CancellationToken cancellationToken)
         {
-            IQueryable<WorkerInfo> query = _workerInfoRepository.GetEntities();            
+            IQueryable<WorkerInfo> query = _workerInfoRepository.GetEntities()
+                .Include(e => e.CreationUser)
+                .Include(e => e.ModificationUser);
             query = query.Filter(request.Filter);
             query = query.OrderBy(request.OrderBy, request.OrderDirection);
             var workerInfos = await query.ToPagedListAsync(request.PageIndex, request.PageSize, cancellationToken);

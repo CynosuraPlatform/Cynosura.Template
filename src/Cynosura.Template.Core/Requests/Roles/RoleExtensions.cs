@@ -12,6 +12,14 @@ namespace Cynosura.Template.Core.Requests.Roles
         {
             switch (propertyName)
             {                
+                case "CreationDate":
+                    return direction == OrderDirection.Descending
+                        ? queryable.OrderByDescending(e => e.CreationDate)
+                        : queryable.OrderBy(e => e.CreationDate);
+                case "ModificationDate":
+                    return direction == OrderDirection.Descending
+                        ? queryable.OrderByDescending(e => e.ModificationDate)
+                        : queryable.OrderBy(e => e.ModificationDate);
                 case "Name":
                     return direction == OrderDirection.Descending
                         ? queryable.OrderByDescending(e => e.Name)

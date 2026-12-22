@@ -12,6 +12,26 @@ namespace Cynosura.Template.Core.Requests.FileGroups
         {
             switch (propertyName)
             {                
+                case "Id":
+                    return direction == OrderDirection.Descending
+                        ? queryable.OrderByDescending(e => e.Id)
+                        : queryable.OrderBy(e => e.Id);
+                case "CreationDate":
+                    return direction == OrderDirection.Descending
+                        ? queryable.OrderByDescending(e => e.CreationDate)
+                        : queryable.OrderBy(e => e.CreationDate);
+                case "ModificationDate":
+                    return direction == OrderDirection.Descending
+                        ? queryable.OrderByDescending(e => e.ModificationDate)
+                        : queryable.OrderBy(e => e.ModificationDate);
+                case "CreationUser":
+                    return direction == OrderDirection.Descending
+                        ? queryable.OrderByDescending(e => e.CreationUser!.UserName)
+                        : queryable.OrderBy(e => e.CreationUser!.UserName);
+                case "ModificationUser":
+                    return direction == OrderDirection.Descending
+                        ? queryable.OrderByDescending(e => e.ModificationUser!.UserName)
+                        : queryable.OrderBy(e => e.ModificationUser!.UserName);
                 case "Name":
                     return direction == OrderDirection.Descending
                         ? queryable.OrderByDescending(e => e.Name)

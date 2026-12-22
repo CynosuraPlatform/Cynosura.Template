@@ -1,10 +1,11 @@
-﻿import { NgModule } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 import { CoreModule } from '../core/core.module';
 import { TranslocoRootModule } from '../transloco-root.module';
 import { FileCoreModule } from '../file-core/file-core.module';
 import { FileGroupCoreModule } from '../file-group-core/file-group-core.module';
+import { UserCoreModule } from '../user-core/user-core.module';
 
 import { FileListComponent } from './file-list.component';
 import { FileEditComponent } from './file-edit.component';
@@ -23,6 +24,7 @@ import { FilesComponent } from './files.component';
     CoreModule,
     TranslocoRootModule,
     FileGroupCoreModule,
+    UserCoreModule,
     FileCoreModule
   ],
   exports: [

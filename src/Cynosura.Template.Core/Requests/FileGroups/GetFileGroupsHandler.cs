@@ -25,7 +25,9 @@ namespace Cynosura.Template.Core.Requests.FileGroups
 
         public async Task<PageModel<FileGroupModel>> Handle(GetFileGroups request, CancellationToken cancellationToken)
         {
-            IQueryable<FileGroup> query = _fileGroupRepository.GetEntities();            
+            IQueryable<FileGroup> query = _fileGroupRepository.GetEntities()
+                .Include(e => e.CreationUser)
+                .Include(e => e.ModificationUser);
             query = query.Filter(request.Filter);
             query = query.OrderBy(request.OrderBy, request.OrderDirection);
             var fileGroups = await query.ToPagedListAsync(request.PageIndex, request.PageSize, cancellationToken);

@@ -5,7 +5,7 @@ import { RouterModule } from '@angular/router';
 import { CoreModule } from '../core/core.module';
 import { TranslocoRootModule } from '../transloco-root.module';
 import { $model.Entity.Name$CoreModule } from '../$model.Entity.NameKebab$-core/$model.Entity.NameKebab$-core.module';
-$model.Entity.DependentEntities:declareEntity(); separator="\n"$
+$model.Entity.DependentEntitiesWithSystem:declareEntity(); separator="\n"$
 $model.Entity.DependentEnums:declareEnum(); separator="\n"$
 
 import { $model.Entity.Name$ListComponent } from './$model.Entity.NameKebab$-list.component';
@@ -24,7 +24,7 @@ import { $model.Entity.PluralName$Component } from './$model.Entity.PluralNameKe
     RouterModule,
     CoreModule,
     TranslocoRootModule,
-    $model.Entity.DependentEntities:importEntity(); separator="\n"$
+    $model.Entity.DependentEntitiesWithSystem:importEntity(); separator="\n"$
     $model.Entity.DependentEnums:importEnum(); separator="\n"$
     $model.Entity.Name$CoreModule
   ],

@@ -13,6 +13,7 @@ namespace $model.Solution.Namespace$.Core.Requests.$model.Entity.PluralName$
         {
             switch (propertyName)
             {                
+                $model.Entity.AllSystemFields:orderByField(); separator="\n"$
                 $model.Entity.AllFields:orderByField(); separator="\n"$
                 case "":
                 case null:

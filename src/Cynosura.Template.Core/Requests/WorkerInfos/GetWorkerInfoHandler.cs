@@ -25,6 +25,8 @@ namespace Cynosura.Template.Core.Requests.WorkerInfos
         public async Task<WorkerInfoModel?> Handle(GetWorkerInfo request, CancellationToken cancellationToken)
         {
             var workerInfo = await _workerInfoRepository.GetEntities()
+                .Include(e => e.CreationUser)
+                .Include(e => e.ModificationUser)
                 .Where(e => e.Id == request.Id)
                 .FirstOrDefaultAsync(cancellationToken);
             if (workerInfo == null)

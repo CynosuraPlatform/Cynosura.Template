@@ -41,6 +41,36 @@
               <mat-checkbox [appSelectItem]="item" [(selectedIds)]="selectedIds"></mat-checkbox>
             </td>
           </ng-container>
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ t('Id') }}</th>
+            <td mat-cell *matCellDef="let item">
+              <app-number-view [value]="item.id"></app-number-view>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="creationDate">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ t('Creation Date') }}</th>
+            <td mat-cell *matCellDef="let item">
+              <app-datetime-view [value]="item.creationDate"></app-datetime-view>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="modificationDate">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ t('Modification Date') }}</th>
+            <td mat-cell *matCellDef="let item">
+              <app-datetime-view [value]="item.modificationDate"></app-datetime-view>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="creationUser">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ t('Creation User') }}</th>
+            <td mat-cell *matCellDef="let item">
+              <app-user-show [value]="item.creationUser"></app-user-show>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="modificationUser">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ t('Modification User') }}</th>
+            <td mat-cell *matCellDef="let item">
+              <app-user-show [value]="item.modificationUser"></app-user-show>
+            </td>
+          </ng-container>
           <ng-container matColumnDef="name">
             <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ t('Name') }}</th>
             <td mat-cell *matCellDef="let item">

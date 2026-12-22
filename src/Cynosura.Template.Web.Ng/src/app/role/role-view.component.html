@@ -12,6 +12,18 @@
   @if (role) {
     <div>
       <div class="field-view">
+        <label>{{ t('Creation Date') }}</label>
+        <div>
+          <app-datetime-view [value]="role.creationDate"></app-datetime-view>
+        </div>
+      </div>
+      <div class="field-view">
+        <label>{{ t('Modification Date') }}</label>
+        <div>
+          <app-datetime-view [value]="role.modificationDate"></app-datetime-view>
+        </div>
+      </div>
+      <div class="field-view">
         <label>{{ t('Name') }}</label>
         <div>
           <app-text-view [value]="role.name"></app-text-view>

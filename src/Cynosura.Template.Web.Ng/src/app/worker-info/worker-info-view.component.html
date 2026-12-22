@@ -12,6 +12,36 @@
   @if (workerInfo) {
     <div>
       <div class="field-view">
+        <label>{{ t('Id') }}</label>
+        <div>
+          <app-number-view [value]="workerInfo.id"></app-number-view>
+        </div>
+      </div>
+      <div class="field-view">
+        <label>{{ t('Creation Date') }}</label>
+        <div>
+          <app-datetime-view [value]="workerInfo.creationDate"></app-datetime-view>
+        </div>
+      </div>
+      <div class="field-view">
+        <label>{{ t('Modification Date') }}</label>
+        <div>
+          <app-datetime-view [value]="workerInfo.modificationDate"></app-datetime-view>
+        </div>
+      </div>
+      <div class="field-view">
+        <label>{{ t('Creation User') }}</label>
+        <div>
+          <app-user-show [value]="workerInfo.creationUser"></app-user-show>
+        </div>
+      </div>
+      <div class="field-view">
+        <label>{{ t('Modification User') }}</label>
+        <div>
+          <app-user-show [value]="workerInfo.modificationUser"></app-user-show>
+        </div>
+      </div>
+      <div class="field-view">
         <label>{{ t('Name') }}</label>
         <div>
           <app-text-view [value]="workerInfo.name"></app-text-view>

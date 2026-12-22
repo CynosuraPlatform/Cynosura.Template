@@ -24,7 +24,9 @@ namespace Cynosura.Template.Core.Requests.FileGroups
 
         public async Task<FileGroupModel?> Handle(GetFileGroup request, CancellationToken cancellationToken)
         {
-            var query = _fileGroupRepository.GetEntities();
+            IQueryable<FileGroup> query = _fileGroupRepository.GetEntities()
+                .Include(e => e.CreationUser)
+                .Include(e => e.ModificationUser);
             if (request.Id != null)
                 query = query.Where(e => e.Id == request.Id);
             else

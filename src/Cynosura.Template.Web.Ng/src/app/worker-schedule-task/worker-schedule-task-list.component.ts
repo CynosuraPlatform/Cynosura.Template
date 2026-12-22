@@ -16,6 +16,10 @@ import { WorkerScheduleTaskEditComponent } from './worker-schedule-task-edit.com
 import { Sort } from '@angular/material/sort';
 import { OrderDirectionManager } from '../core/models/order-direction.model';
 
+import { TranslocoService } from '@jsverse/transloco';
+import { ColumnDescription } from '../core/column-settings.component';
+import { StoredValueService } from '../core/stored-value.service';
+
 @Component({
     selector: 'app-worker-schedule-task-list',
     templateUrl: './worker-schedule-task-list.component.html',
@@ -25,7 +29,7 @@ import { OrderDirectionManager } from '../core/models/order-direction.model';
 export class WorkerScheduleTaskListComponent implements OnInit {
   content: Page<WorkerScheduleTask>;
   pageSizeOptions = PageSettings.pageSizeOptions;
-  columns = [
+  defaultColumns = [
     'select',
     'seconds',
     'minutes',
@@ -36,6 +40,25 @@ export class WorkerScheduleTaskListComponent implements OnInit {
     'year',
     'action'
   ];
+  columnDescriptions: ColumnDescription[] = [
+    { name: 'select', isSystem: true },
+    { name: 'id', displayName: this.translocoService.translate('Id') },
+    { name: 'creationDate', displayName: this.translocoService.translate('Creation Date') },
+    { name: 'modificationDate', displayName: this.translocoService.translate('Modification Date') },
+    { name: 'creationUser', displayName: this.translocoService.translate('Creation User') },
+    { name: 'modificationUser', displayName: this.translocoService.translate('Modification User') },
+    { name: 'workerInfo', displayName: this.translocoService.translate('Worker') },
+    { name: 'seconds', displayName: this.translocoService.translate('Seconds') },
+    { name: 'minutes', displayName: this.translocoService.translate('Minutes') },
+    { name: 'hours', displayName: this.translocoService.translate('Hours') },
+    { name: 'dayOfMonth', displayName: this.translocoService.translate('Day of Month') },
+    { name: 'month', displayName: this.translocoService.translate('Month') },
+    { name: 'dayOfWeek', displayName: this.translocoService.translate('Day of Week') },
+    { name: 'year', displayName: this.translocoService.translate('Year') },
+    { name: 'action', isSystem: true },
+  ];
+  columns = this.storedValueService.getStoredValue('workerScheduleTaskColumns', this.defaultColumns,
+    ColumnDescription.filter(this.columnDescriptions));
   selectedIds = new Set<number>();
 
   @Input()
@@ -45,6 +68,8 @@ export class WorkerScheduleTaskListComponent implements OnInit {
   baseRoute = '/worker-schedule-task';
 
   constructor(
+    private translocoService: TranslocoService,
+    private storedValueService: StoredValueService,
     private dialog: MatDialog,
     private modalHelper: ModalHelper,
     private workerScheduleTaskService: WorkerScheduleTaskService,

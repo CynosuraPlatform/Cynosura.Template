@@ -38,6 +38,11 @@ export class WorkerRunListComponent implements OnInit {
   ];
   columnDescriptions: ColumnDescription[] = [
     { name: 'select', isSystem: true },
+    { name: 'id', displayName: this.translocoService.translate('Id') },
+    { name: 'creationDate', displayName: this.translocoService.translate('Creation Date') },
+    { name: 'modificationDate', displayName: this.translocoService.translate('Modification Date') },
+    { name: 'creationUser', displayName: this.translocoService.translate('Creation User') },
+    { name: 'modificationUser', displayName: this.translocoService.translate('Modification User') },
     { name: 'workerInfo', displayName: this.translocoService.translate('Worker') },
     { name: 'status', displayName: this.translocoService.translate('Status') },
     { name: 'startDateTime', displayName: this.translocoService.translate('Start Date') },

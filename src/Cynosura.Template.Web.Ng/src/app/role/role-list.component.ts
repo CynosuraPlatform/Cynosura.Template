@@ -36,6 +36,8 @@ export class RoleListComponent implements OnInit {
   ];
   columnDescriptions: ColumnDescription[] = [
     { name: 'select', isSystem: true },
+    { name: 'creationDate', displayName: this.translocoService.translate('Creation Date') },
+    { name: 'modificationDate', displayName: this.translocoService.translate('Modification Date') },
     { name: 'name', displayName: this.translocoService.translate('Name') },
     { name: 'displayName', displayName: this.translocoService.translate('Display Name') },
     { name: 'action', isSystem: true },

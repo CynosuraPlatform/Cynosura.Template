@@ -39,6 +39,8 @@ export class UserListComponent implements OnInit {
   ];
   columnDescriptions: ColumnDescription[] = [
     { name: 'select', isSystem: true },
+    { name: 'creationDate', displayName: this.translocoService.translate('Creation Date') },
+    { name: 'modificationDate', displayName: this.translocoService.translate('Modification Date') },
     { name: 'userName', displayName: this.translocoService.translate('UserName') },
     { name: 'email', displayName: this.translocoService.translate('Email') },
     { name: 'emailConfirmed', displayName: this.translocoService.translate('Email Confirmed') },

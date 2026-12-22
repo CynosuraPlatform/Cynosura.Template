@@ -26,7 +26,7 @@ namespace $model.Solution.Namespace$.Core.Requests.$model.Entity.PluralName$
 
         public async Task<PageModel<$model.Entity.Name$Model>\> Handle(Get$model.Entity.PluralName$ request, CancellationToken cancellationToken)
         {
-            IQueryable<$model.Entity.Name$> query = _$model.Entity.NameLower$Repository.GetEntities()$model.Entity.EntityFields:include(); separator=""$;            
+            IQueryable<$model.Entity.Name$> query = _$model.Entity.NameLower$Repository.GetEntities()$model.Entity.SystemEntityFields:include(); separator=""$$model.Entity.EntityFields:include(); separator=""$;
             query = query.Filter(request.Filter);
             query = query.OrderBy(request.OrderBy, request.OrderDirection);
             var $model.Entity.PluralNameLower$ = await query.ToPagedListAsync(request.PageIndex, request.PageSize, cancellationToken);

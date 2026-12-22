@@ -12,6 +12,7 @@
 
   @if ($model.Entity.NameLower$) {
     <div>
+      $model.Entity.AllSystemFields:field(); separator="\n"$
       $model.Entity.AllFields:field(); separator="\n"$
     </div>
   }

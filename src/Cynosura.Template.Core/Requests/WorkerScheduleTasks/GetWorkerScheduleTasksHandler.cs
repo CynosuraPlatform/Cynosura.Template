@@ -26,7 +26,9 @@ namespace Cynosura.Template.Core.Requests.WorkerScheduleTasks
         public async Task<PageModel<WorkerScheduleTaskModel>> Handle(GetWorkerScheduleTasks request, CancellationToken cancellationToken)
         {
             IQueryable<WorkerScheduleTask> query = _workerScheduleTaskRepository.GetEntities()
-                .Include(e => e.WorkerInfo);            
+                .Include(e => e.CreationUser)
+                .Include(e => e.ModificationUser)
+                .Include(e => e.WorkerInfo);
             query = query.Filter(request.Filter);
             query = query.OrderBy(request.OrderBy, request.OrderDirection);
             var workerScheduleTasks = await query.ToPagedListAsync(request.PageIndex, request.PageSize, cancellationToken);

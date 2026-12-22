@@ -39,6 +39,7 @@
             <mat-checkbox [appSelectItem]="item" [(selectedIds)]="selectedIds"></mat-checkbox>
           </td>
         </ng-container>
+        $model.Entity.AllSystemFields:fieldContainer(); separator="\n"$
         $model.Entity.AllFields:fieldContainer(); separator="\n"$
 
         <ng-container matColumnDef="action">

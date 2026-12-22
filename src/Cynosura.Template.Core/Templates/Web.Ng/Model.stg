@@ -2,6 +2,7 @@
 import { OrderDirection } from '../core/models/order-direction.model';
 import { PageSettings } from '../core/page.model';
 import { $model.Entity.Name$Filter } from './$model.Entity.NameKebab$-filter.model';
+$model.Entity.DependentEntitiesWithSystem:entityImport(); separator="\n"$
 $model.Entity.DependentEnums:enumImport(); separator="\n"$
 
 export class $model.Entity.Name$ {
@@ -29,10 +30,15 @@ $field.NameLower$: $field.JsTypeName$;
 
 Entity(field) ::= <<
 $field.NameLower$$field.Entity.IdField.Name$: $field.Entity.IdField.JsTypeName$;
+$field.NameLower$: $field.Entity.Name$;
 >>
 
 Enum(field) ::= <<
 $field.NameLower$: $field.Enum.Name$;
+>>
+
+entityImport(entity) ::= <<
+import { $entity.Name$ } from '../$entity.NameKebab$-core/$entity.NameKebab$.model';
 >>
 
 enumImport(enum) ::= <<

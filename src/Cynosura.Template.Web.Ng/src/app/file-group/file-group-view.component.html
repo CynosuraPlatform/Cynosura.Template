@@ -12,6 +12,36 @@
   @if (fileGroup) {
     <div>
       <div class="field-view">
+        <label>{{ t('Id') }}</label>
+        <div>
+          <app-number-view [value]="fileGroup.id"></app-number-view>
+        </div>
+      </div>
+      <div class="field-view">
+        <label>{{ t('Creation Date') }}</label>
+        <div>
+          <app-datetime-view [value]="fileGroup.creationDate"></app-datetime-view>
+        </div>
+      </div>
+      <div class="field-view">
+        <label>{{ t('Modification Date') }}</label>
+        <div>
+          <app-datetime-view [value]="fileGroup.modificationDate"></app-datetime-view>
+        </div>
+      </div>
+      <div class="field-view">
+        <label>{{ t('Creation User') }}</label>
+        <div>
+          <app-user-show [value]="fileGroup.creationUser"></app-user-show>
+        </div>
+      </div>
+      <div class="field-view">
+        <label>{{ t('Modification User') }}</label>
+        <div>
+          <app-user-show [value]="fileGroup.modificationUser"></app-user-show>
+        </div>
+      </div>
+      <div class="field-view">
         <label>{{ t('Name') }}</label>
         <div>
           <app-text-view [value]="fileGroup.name"></app-text-view>

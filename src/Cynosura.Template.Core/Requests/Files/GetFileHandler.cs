@@ -25,6 +25,8 @@ namespace Cynosura.Template.Core.Requests.Files
         public async Task<FileModel?> Handle(GetFile request, CancellationToken cancellationToken)
         {
             var file = await _fileRepository.GetEntities()
+                .Include(e => e.CreationUser)
+                .Include(e => e.ModificationUser)
                 .Include(e => e.Group)
                 .Where(e => e.Id == request.Id)
                 .FirstOrDefaultAsync(cancellationToken);
