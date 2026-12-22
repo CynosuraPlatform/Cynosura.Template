@@ -10,8 +10,13 @@ export class User {
   email: string;
   emailConfirmed: boolean;
   roleIds: number[];
+  logins: LoginShortModel[];
   firstName: string;
   lastName: string;
+}
+
+export interface LoginShortModel {
+  providerDisplayName: string | null;
 }
 
 export class UserListState {

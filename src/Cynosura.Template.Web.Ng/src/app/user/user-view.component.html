@@ -45,6 +45,10 @@
         <label>{{ t('Roles') }}</label>
         <app-roles-show [value]="user.roles"></app-roles-show>
       </div>
+      <div class="field-view">
+        <label>{{ t('Logins') }}</label>
+        <app-logins-show [value]="user.logins"></app-logins-show>
+      </div>
     </div>
   }
 

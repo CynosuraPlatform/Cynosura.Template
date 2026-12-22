@@ -34,7 +34,11 @@ namespace Cynosura.Template.Core.Requests.Users
             {
                 return null;
             }
-            return _mapper.Map<User, UserModel>(user);
+
+            var model = _mapper.Map<User, UserModel>(user);
+            var logins = await _userManager.GetLoginsAsync(user);
+            model.Logins = _mapper.Map<IList<LoginShortModel>>(logins);
+            return model;
         }
     }
 }

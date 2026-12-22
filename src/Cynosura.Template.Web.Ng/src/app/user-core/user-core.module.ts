@@ -2,6 +2,7 @@
 
 import { CoreModule } from '../core/core.module';
 
+import { LoginsShowComponent } from './logins-show.component';
 import { UserService } from './user.service';
 import { UserSelectComponent } from './user-select.component';
 import { UserShowComponent } from './user-show.component';
@@ -9,7 +10,8 @@ import { UserShowComponent } from './user-show.component';
 @NgModule({
   declarations: [
     UserSelectComponent,
-    UserShowComponent
+    UserShowComponent,
+    LoginsShowComponent
   ],
   imports: [
     CoreModule,
@@ -19,7 +21,8 @@ import { UserShowComponent } from './user-show.component';
   ],
   exports: [
     UserSelectComponent,
-    UserShowComponent
+    UserShowComponent,
+    LoginsShowComponent
   ]
 })
 export class UserCoreModule {

@@ -28,6 +28,8 @@ namespace Cynosura.Template.Core.Requests.Users.Models
 
         public IList<RoleShortModel> Roles { get; set; } = null!;
 
+        public IList<LoginShortModel> Logins { get; set; } = null!;
+
         [DisplayName("First Name")]
         public string? FirstName { get; set; }
 
