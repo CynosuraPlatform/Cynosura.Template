@@ -1,10 +1,11 @@
-import { Component, Input, forwardRef, OnDestroy, ElementRef, Optional, Self, DoCheck } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR, NgControl } from '@angular/forms';
+import { Component, Input, OnDestroy, ElementRef, Optional, Self, DoCheck } from '@angular/core';
+import { ControlValueAccessor, NgControl } from '@angular/forms';
 import { MatFormFieldControl } from '@angular/material/form-field';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
 
 import { Subject } from 'rxjs';
+import { DateEditValue, mapDateValue } from './date-edit-value';
 
 @Component({
     selector: 'app-datetime-edit',
@@ -14,7 +15,7 @@ import { Subject } from 'rxjs';
     ],
     standalone: false
 })
-export class DateTimeEditComponent implements ControlValueAccessor, MatFormFieldControl<Date>, OnDestroy, DoCheck {
+export class DateTimeEditComponent implements ControlValueAccessor, MatFormFieldControl<DateEditValue>, OnDestroy, DoCheck {
 
   static nextId = 0;
 
@@ -33,7 +34,10 @@ export class DateTimeEditComponent implements ControlValueAccessor, MatFormField
   get shouldLabelFloat() { return this.focused || !this.empty; }
 
   @Input()
-  value: Date;
+  selectMode: 'single' | 'range' = 'single';
+
+  @Input()
+  value: DateEditValue;
 
   @Input()
   name: string;
@@ -57,20 +61,12 @@ export class DateTimeEditComponent implements ControlValueAccessor, MatFormField
   }
   private innerDisabled = false;
 
-  get innerValue(): string {
-    if (this.value) {
-      return this.value.toISOString();
-    } else {
-      return null;
-    }
+  get innerValue(): DateEditValue {
+    return this.value;
   }
 
-  set innerValue(val: string) {
-    if (val) {
-      this.value = new Date(val);
-    } else {
-      this.value = null;
-    }
+  set innerValue(val: DateEditValue) {
+    this.value = mapDateValue(val);
     this.onChange(this.value);
     this.onTouched();
   }
@@ -97,7 +93,7 @@ export class DateTimeEditComponent implements ControlValueAccessor, MatFormField
   }
 
   writeValue(value) {
-    this.innerValue = value;
+    this.value = mapDateValue(value);
   }
 
   ngOnDestroy() {
